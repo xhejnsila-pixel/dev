@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SEDOR | Mama's First Choice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream: #f9f5f0;
+      --dark: #1a1410;
+      --gold: #b8956a;
+      --gold-light: #d4b48a;
+      --mid: #5c4a3a;
+      --border: rgba(184,149,106,0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(249,245,240,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand-wrap { display: flex; flex-direction: column; }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; letter-spacing: 0.25em; color: var(--dark); text-decoration: none; }
+    .nav-tagline { font-size: 0.58rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 10rem 4rem 6rem; position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(184,149,106,0.08) 0%, transparent 70%); }
+    .hero-content { max-width: 600px; animation: fadeUp 1s ease both; }
+    .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(4rem, 8vw, 7rem); font-weight: 600; line-height: 1.0; letter-spacing: 0.2em; color: var(--dark); margin-bottom: 0.5rem; }
+    .hero-title-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 2vw, 1.6rem); font-weight: 300; font-style: italic; color: var(--gold); margin-bottom: 2rem; }
+    .hero-sub { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: var(--mid); max-width: 420px; margin-bottom: 3rem; }
+    .btn-primary { display: inline-block; padding: 0.9rem 2.6rem; background: var(--dark); color: var(--cream); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--dark); transition: all 0.35s; }
+    .btn-primary:hover { background: transparent; color: var(--dark); }
+    .btn-outline { display: inline-block; margin-left: 1.2rem; padding: 0.9rem 2.6rem; background: transparent; color: var(--dark); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--border); transition: all 0.35s; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-deco { position: absolute; right: 0; top: 0; bottom: 0; width: 42%; background: var(--dark); clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%); overflow: hidden; }
+    .hero-deco img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; mix-blend-mode: luminosity; }
+    .hero-deco-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(184,149,106,0.3), transparent 60%); }
+
+    .brands { padding: 4rem 4rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .brands-label { text-align: center; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 2.5rem; }
+    .brands-grid { display: flex; justify-content: center; align-items: center; gap: 5rem; flex-wrap: wrap; }
+    .brand-item { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.1em; color: var(--mid); opacity: 0.55; transition: all 0.3s; cursor: default; }
+    .brand-item:hover { opacity: 1; color: var(--dark); }
+
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.2; color: var(--dark); }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .products { padding: 7rem 4rem; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; }
+    .product-card { position: relative; overflow: hidden; background: #ede9e3; aspect-ratio: 3/4; cursor: pointer; }
+    .product-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .product-card:hover img { transform: scale(1.06); }
+    .product-card-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem 1.8rem 1.8rem; background: linear-gradient(to top, rgba(26,20,16,0.85) 0%, transparent 100%); transform: translateY(20px); opacity: 0; transition: all 0.4s; }
+    .product-card:hover .product-card-info { transform: translateY(0); opacity: 1; }
+    .product-card-brand { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.4rem; }
+    .product-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300; color: var(--cream); }
+
+    .about { padding: 7rem 4rem; background: var(--dark); color: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.15; margin-bottom: 2rem; }
+    .about-title em { font-style: italic; color: var(--gold); }
+    .about-text { font-size: 0.88rem; font-weight: 300; line-height: 2; color: rgba(249,245,240,0.65); margin-bottom: 1.5rem; }
+    .about-stats { display: flex; gap: 3rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2.5rem; margin-top: 1rem; }
+    .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(249,245,240,0.45); margin-top: 0.4rem; }
+    .about-image { aspect-ratio: 4/5; overflow: hidden; position: relative; }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%); }
+    .about-image::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(184,149,106,0.3); transform: translate(16px, 16px); pointer-events: none; }
+
+    .contact { padding: 7rem 4rem; text-align: center; background: var(--cream); position: relative; }
+    .contact::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1px; height: 5rem; background: var(--border); }
+    .contact-sub { font-size: 0.85rem; font-weight: 300; color: var(--mid); max-width: 420px; margin: 1.5rem auto 3rem; line-height: 1.9; }
+    .contact-info { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+    .contact-item-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .contact-item-value { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--dark); }
+
+    footer { padding: 2rem 4rem; background: var(--dark); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: 0.25em; color: rgba(249,245,240,0.5); }
+    .footer-copy { font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(249,245,240,0.3); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 8rem 1.5rem 5rem; }
+      .hero-deco { display: none; }
+      .brands { padding: 3rem 1.5rem; }
+      .brands-grid { gap: 2.5rem; }
+      .products { padding: 5rem 1.5rem; }
+      .about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .about-image { order: -1; }
+      .contact { padding: 5rem 1.5rem; }
+      footer { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand-wrap">
+      <a href="#" class="nav-logo">SEDOR</a>
+      <div class="nav-tagline">Mama's First Choice</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Premium Kitchenware</p>
+      <h1 class="hero-title">SEDOR</h1>
+      <p class="hero-title-sub">Mama's First Choice</p>
+      <p class="hero-sub">
+        Your home for premium cookware and kitchen essentials. Quality tools, trusted brands — because every meal deserves the best.
+      </p>
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-deco">
+      <img src="IMG_4736.jpeg" alt="SEDOR Cookware" onerror="this.style.display='none'"/>
+      <div class="hero-deco-overlay"></div>
+    </div>
+  </section>
+
+  <section class="brands" id="brands">
+    <p class="brands-label">Also Available From</p>
+    <div class="brands-grid">
+      <div class="brand-item">O.M.S. Collection</div>
+      <div class="brand-item">LAVA</div>
+      <div class="brand-item">bambum</div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="section-header">
+      <p class="section-eyebrow">Our Products</p>
+      <h2 class="section-title">Crafted for the <em>Modern Kitchen</em></h2>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="IMG_4736.jpeg" alt="Granite Cookware" onerror="this.style.background='#c9b99a'"/>
+        <div class="product-card-info">
+          <div class="product-card-brand">SEDOR</div>
+          <div class="product-card-name">Granite Non-Stick Set</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="IMG_4741.jpeg" alt="Double Pan" onerror="this.style.background='#b8a08a'"/>
+        <div class="product-card-info">
+          <div class="product-card-brand">O.M.S. Collection</div>
+          <div class="product-card-name">Double Grill Pan</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="IMG_4740.jpeg" alt="Bundt Mold" onerror="this.style.background='#c4a882'"/>
+        <div class="product-card-info">
+          <div class="product-card-brand">O.M.S. Collection</div>
+          <div class="product-card-name">Gold Bundt Mold</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="IMG_4737.jpeg" alt="Bamboo Board" onerror="this.style.background='#d4c0a0'"/>
+        <div class="product-card-info">
+          <div class="product-card-brand">bambum</div>
+          <div class="product-card-name">Bamboo Serving Board</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="IMG_4738.jpeg" alt="Sauce Bowls" onerror="this.style.background='#bfaa8e'"/>
+        <div class="product-card-info">
+          <div class="product-card-brand">bambum</div>
+          <div class="product-card-name">Mini Bowl Set</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="IMG_4739.jpeg" alt="Grill Pan" onerror="this.style.background='#a89070'"/>
+        <div class="product-card-info">
+          <div class="product-card-brand">LAVA</div>
+          <div class="product-card-name">Cast Grill Pan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <h2 class="about-title">Quality You Can<br/><em>Trust Every Day</em></h2>
+      <p class="about-text">
+        SEDOR is your trusted destination for premium kitchenware. We carry the brands that matter — built for real home cooks who care about quality, durability, and style.
+      </p>
+      <p class="about-text">
+        From O.M.S. Collection's innovative non-stick cookware to bambum's natural bamboo serveware and LAVA's cast iron — every product is handpicked with care for your kitchen.
+      </p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-number">4</div>
+          <div class="stat-label">Premium Brands</div>
+        </div>
+        <div>
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Products</div>
+        </div>
+        <div>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Quality Assured</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image">
+      <img src="IMG_4736.jpeg" alt="About SEDOR" onerror="this.style.background='#2e2420'"/>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-title">Ready to <em>Order?</em></h2>
+    <p class="contact-sub">Contact us for product inquiries, orders, or wholesale pricing. We'd love to hear from you.</p>
+    <a href="mailto:your@email.com" class="btn-primary">Send a Message</a>
+    <div class="contact-info">
+      <div>
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-value">sedoralbania@gmail.com</div>
+      </div>
+      <div>
+        <div class="contact-item-label">Phone</div>
+        <div class="contact-item-value">+355 696033413</div>
+      </div>
+      <div>
+        <div class="contact-item-label">Location</div>
+        <div class="contact-item-value">Tirana, Albania</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">SEDOR</div>
+    <div class="footer-copy">© 2024 SEDOR · Mama's First Choice · All rights reserved</div>
+  </footer>
+
+</body>
+</html>
